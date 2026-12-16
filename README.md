@@ -218,8 +218,11 @@ The end-to-end tests are automated through GitHub Actions but can also be run lo
    docker build -f Dockerfile --build-arg VERSION=e2e-tests -t batch-job-controller:e2e .
    ```
 
-2. **Setup kind cluster**:
-   Use `kind-with-registry` or a similar tool to load the image into a local cluster.
+2. **Create kind cluster and load image**:
+   ```bash
+   kind create cluster --wait 60s
+   kind load docker-image batch-job-controller:e2e
+   ```
 
 3. **Run E2E scripts**:
    The scripts in `testdata/e2e/` are used to execute the tests:
