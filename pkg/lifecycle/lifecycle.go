@@ -63,6 +63,7 @@ type controller struct {
 
 type execution struct {
 	sync.Map
+
 	id         string
 	jobChan    chan Job
 	controller *controller

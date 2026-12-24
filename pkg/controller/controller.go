@@ -33,6 +33,7 @@ var clog = ctrl.Log.WithName("pod-controller")
 // PodReconciler reconciler.
 type PodReconciler struct {
 	client.Client
+
 	coreClient corev1client.CoreV1Interface
 	Controller lifecycle.Controller
 }
