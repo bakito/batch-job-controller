@@ -52,20 +52,20 @@ type Config struct {
 }
 
 // PodName get the name of the pod.
-func (cfg *Config) PodName(nodeName, id string) string {
+func (cfg Config) PodName(nodeName, id string) string {
 	nameParts := strings.Split(nodeName, ".")
 	podName := fmt.Sprintf("%s-job-%s-%s", cfg.Name, nameParts[0], id)
 	return podName
 }
 
-func (cfg *Config) HealthProbeBindAddress() string {
+func (cfg Config) HealthProbeBindAddress() string {
 	if cfg.HealthProbePort == 0 {
 		return defaultHealthBindAddress
 	}
 	return fmt.Sprintf(":%d", cfg.HealthProbePort)
 }
 
-func (cfg *Config) ReportDirExistsChecker() healthz.Checker {
+func (cfg Config) ReportDirExistsChecker() healthz.Checker {
 	return func(*http.Request) error {
 		if _, err := os.Stat(cfg.ReportDirectory); errors.Is(err, os.ErrNotExist) {
 			return err

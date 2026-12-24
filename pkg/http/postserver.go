@@ -83,6 +83,7 @@ func SetupProfiling(r *gin.Engine) {
 // PostServer post server.
 type PostServer struct {
 	*Server
+
 	Controller    lifecycle.Controller
 	Config        *config.Config
 	EventRecorder events.EventRecorder
